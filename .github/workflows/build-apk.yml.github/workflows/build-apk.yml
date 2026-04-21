@@ -1,0 +1,30 @@
+name: 车机模拟器 云编译
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 设置 JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: 授予执行权限
+        run: chmod +x ./gradlew
+
+      - name: 构建 Release APK
+        run: ./gradlew assembleRelease
+
+      - name: 上传 APK（直接下载）
+        uses: actions/upload-artifact@v4
+        with:
+          name: CarMachineSimulator-APK
+          path: app/build/outputs/apk/release/app-release.apk
